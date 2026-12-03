@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日韓台發音比較｜日韓語小教室</title>
+<meta name="description" content="日語、韓語、台語的漢字發音比較：為什麼「簡單」在三種語言裡都唸 kan-tan？整理對應規則與常見單字。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="cmp" data-base="." data-page="compare">
+<main class="wrap">
+  <h1>日・韓・台 發音大比較</h1>
+  <p class="lead">「簡單」台語唸 <b>kán-tan</b>、日語唸 <b>kantan</b>、韓語唸 <b>gandan</b>，華語卻唸 jiǎndān。為什麼台語反而跟日韓語比較像？這頁整理出對應規律，學會之後，看到漢字就能猜出日韓語怎麼唸。</p>
+  <div class="toc">
+    <a href="#why">為什麼會像</a><a href="#ending">規則一：收尾音</a><a href="#initial">規則二：開頭子音</a><a href="#words">單字對照表</a><a href="#game">猜猜看</a>
+  </div>
+
+  <h2 id="why">為什麼會像？</h2>
+  <div class="card">
+    <p>大約 1,500～1,000 年前（隋唐時期），日本和朝鮮大量從中國借入漢字和漢字的讀音，形成日語的<b>音讀</b>和韓語的<b>漢字音</b>。台語的<b>文讀音</b>也保留了許多那個時代的特徵。</p>
+    <p>後來<b>華語（北方官話）改變很多</b>：入聲（-p、-t、-k 收尾）消失、-m 併入 -n、很多子音也變了。而台語、日語、韓語各自保留了不同部分的古音，所以三者之間常常比跟華語更像。</p>
+  </div>
+  <div class="tw">這頁的台語以<b>文讀音</b>（讀書音）為主，用教育部台灣台語羅馬字（台羅）標示。日語、韓語的字點一下就能聽發音；台語發音可以到<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>查詢。</div>
+
+  <h2 id="ending">規則一：收尾音對應</h2>
+  <p>這是最實用的規律。台語字尾的 -p、-t、-k、-m、-n、-ng，在日語和韓語都有固定的對應方式。</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>台語</th><th>韓語</th><th>日語</th><th>華語</th></tr>
+    <tr><td><b>-k</b> 學 ha̍k</td><td><b>ㄱ</b> 학 hak</td><td><b>く／き</b> がく gaku</td><td>消失 xué</td></tr>
+    <tr><td><b>-t</b> 一 it</td><td><b>ㄹ</b> 일 il</td><td><b>つ／ち</b> いち ichi</td><td>消失 yī</td></tr>
+    <tr><td><b>-p</b> 十 si̍p</td><td><b>ㅂ</b> 십 sip</td><td><b>う（長音）／っ</b> じゅう jū</td><td>消失 shí</td></tr>
+    <tr><td><b>-m</b> 三 sam</td><td><b>ㅁ</b> 삼 sam</td><td><b>ん</b> さん san</td><td>變 -n sān</td></tr>
+    <tr><td><b>-n</b> 山 san</td><td><b>ㄴ</b> 산 san</td><td><b>ん</b> さん san</td><td>-n shān</td></tr>
+    <tr><td><b>-ng</b> 東 tong</td><td><b>ㅇ</b> 동 dong</td><td><b>う／い（長音）</b> とう tō</td><td>-ng dōng</td></tr>
+  </table></div>
+  <div class="tip"><b>台語 -t ↔ 韓語 ㄹ</b> 是最神奇的對應：一 it→일、七 tshit→칠、八 pat→팔、月 gua̍t→월、日 ji̍t→일。看到韓語漢字詞收 ㄹ，試著換成台語的 -t 就對了！</div>
+  <div id="endingRules"></div>
+
+  <h2 id="initial">規則二：開頭子音對應</h2>
+  <p>開頭的子音也有規律，下面是最好用的幾條。點日語、韓語可以聽發音。</p>
+  <div id="initialRules"></div>
+
+  <h2 id="words">單字對照表</h2>
+  <div class="controls">
+    <input type="search" id="q" placeholder="搜尋漢字、台語、日語、韓語…">
+    <label class="small muted"><input type="checkbox" id="showZh"> 顯示華語拼音</label>
+  </div>
+  <div class="controls" id="cats"></div>
+  <p class="muted small" id="count"></p>
+  <div class="cmp-grid" id="grid"></div>
+
+  <h2 id="game">猜猜看：用台語猜日韓語</h2>
+  <p class="muted">看漢字和台語讀音，運用上面的規則，猜猜看日語或韓語怎麼唸。</p>
+  <div class="controls" id="gameBtns">
+    <button class="btn on" data-g="ko">猜韓語</button>
+    <button class="btn" data-g="ja">猜日語</button>
+  </div>
+  <div class="card quiz" id="gameBox"></div>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+// [漢字, 華語拼音, 台語(文讀), 日語假名, 日語拼音, 韓語, 韓語拼音, 分類, 三語都超像?]
+const RAW = [
+  ["一","yī","it","いち","ichi","일","il","數字"],
+  ["二","èr","jī","に","ni","이","i","數字"],
+  ["三","sān","sam","さん","san","삼","sam","數字",1],
+  ["四","sì","sù","し","shi","사","sa","數字"],
+  ["五","wǔ","ngóo","ご","go","오","o","數字"],
+  ["六","liù","lio̍k","ろく","roku","육","yuk","數字"],
+  ["七","qī","tshit","しち","shichi","칠","chil","數字"],
+  ["八","bā","pat","はち","hachi","팔","pal","數字"],
+  ["九","jiǔ","kiú","きゅう","kyū","구","gu","數字"],
+  ["十","shí","si̍p","じゅう","jū","십","sip","數字"],
+  ["百","bǎi","pik","ひゃく","hyaku","백","baek","數字"],
+  ["千","qiān","tshian","せん","sen","천","cheon","數字"],
+  ["萬","wàn","bān","まん","man","만","man","數字",1],
+
+  ["學生","xuéshēng","ha̍k-sing","がくせい","gakusei","학생","haksaeng","學校生活"],
+  ["學校","xuéxiào","ha̍k-hāu","がっこう","gakkō","학교","hakgyo","學校生活"],
+  ["大學","dàxué","tāi-ha̍k","だいがく","daigaku","대학","daehak","學校生活",1],
+  ["先生","xiānshēng","sian-sing","せんせい","sensei","선생","seonsaeng","學校生活"],
+  ["學習","xuéxí","ha̍k-si̍p","がくしゅう","gakushū","학습","hakseup","學校生活"],
+  ["圖書館","túshūguǎn","tôo-su-kuán","としょかん","toshokan","도서관","doseogwan","學校生活"],
+  ["問題","wèntí","būn-tê","もんだい","mondai","문제","munje","學校生活"],
+  ["準備","zhǔnbèi","tsún-pī","じゅんび","junbi","준비","junbi","學校生活",1],
+  ["注意","zhùyì","tsù-ì","ちゅうい","chūi","주의","juui","學校生活",1],
+  ["發音","fāyīn","huat-im","はつおん","hatsuon","발음","bareum","學校生活"],
+  ["音樂","yīnyuè","im-ga̍k","おんがく","ongaku","음악","eumak","學校生活"],
+  ["運動","yùndòng","ūn-tōng","うんどう","undō","운동","undong","學校生活",1],
+  ["野球","yěqiú","iá-kiû","やきゅう","yakyū","야구","yagu","學校生活",1],
+
+  ["時間","shíjiān","sî-kan","じかん","jikan","시간","sigan","日常",1],
+  ["簡單","jiǎndān","kán-tan","かんたん","kantan","간단","gandan","日常",1],
+  ["安心","ānxīn","an-sim","あんしん","anshin","안심","ansim","日常",1],
+  ["感謝","gǎnxiè","kám-siā","かんしゃ","kansha","감사","gamsa","日常",1],
+  ["電話","diànhuà","tiān-uē","でんわ","denwa","전화","jeonhwa","日常"],
+  ["約束","yuēshù","iok-sok","やくそく","yakusoku","약속","yaksok","日常",1],
+  ["結婚","jiéhūn","kiat-hun","けっこん","kekkon","결혼","gyeolhon","日常"],
+  ["出發","chūfā","tshut-huat","しゅっぱつ","shuppatsu","출발","chulbal","日常"],
+  ["家族","jiāzú","ka-tso̍k","かぞく","kazoku","가족","gajok","日常",1],
+  ["料理","liàolǐ","liāu-lí","りょうり","ryōri","요리","yori","日常"],
+  ["自由","zìyóu","tsū-iû","じゆう","jiyū","자유","jayu","日常"],
+  ["有名","yǒumíng","iú-bîng","ゆうめい","yūmei","유명","yumyeong","日常"],
+  ["地圖","dìtú","tē-tôo","ちず","chizu","지도","jido","日常"],
+  ["道路","dàolù","tō-lōo","どうろ","dōro","도로","doro","日常",1],
+  ["銀行","yínháng","gîn-hâng","ぎんこう","ginkō","은행","eunhaeng","日常"],
+  ["雜誌","zázhì","tsa̍p-tsì","ざっし","zasshi","잡지","japji","日常"],
+  ["新聞","xīnwén","sin-bûn","しんぶん","shinbun","신문","sinmun","日常",1],
+
+  ["台灣","táiwān","tâi-uân","たいわん","taiwan","대만","daeman","國家社會"],
+  ["日本","rìběn","ji̍t-pún","にほん","nihon","일본","ilbon","國家社會"],
+  ["韓國","hánguó","hân-kok","かんこく","kankoku","한국","hanguk","國家社會",1],
+  ["中國","zhōngguó","tiong-kok","ちゅうごく","chūgoku","중국","jungguk","國家社會"],
+  ["外國","wàiguó","guā-kok","がいこく","gaikoku","외국","oeguk","國家社會"],
+  ["世界","shìjiè","sè-kài","せかい","sekai","세계","segye","國家社會",1],
+  ["文化","wénhuà","bûn-huà","ぶんか","bunka","문화","munhwa","國家社會",1],
+  ["歷史","lìshǐ","li̍k-sú","れきし","rekishi","역사","yeoksa","國家社會"],
+  ["經濟","jīngjì","king-tsè","けいざい","keizai","경제","gyeongje","國家社會"],
+  ["政治","zhèngzhì","tsìng-tī","せいじ","seiji","정치","jeongchi","國家社會"],
+
+  ["山","shān","san","さん","san","산","san","單字",1],
+  ["心","xīn","sim","しん","shin","심","sim","單字",1],
+  ["南","nán","lâm","なん","nan","남","nam","單字"],
+  ["金","jīn","kim","きん","kin","금","geum","單字"],
+  ["神","shén","sîn","しん","shin","신","sin","單字",1],
+  ["學","xué","ha̍k","がく","gaku","학","hak","單字",1],
+  ["國","guó","kok","こく","koku","국","guk","單字",1],
+  ["日","rì","ji̍t","にち","nichi","일","il","單字"],
+  ["月","yuè","gua̍t","げつ","getsu","월","wol","單字"],
+  ["人","rén","jîn","じん","jin","인","in","單字"],
+  ["文","wén","bûn","ぶん","bun","문","mun","單字"],
+  ["漢","hàn","hàn","かん","kan","한","han","單字"],
+  ["海","hǎi","hái","かい","kai","해","hae","單字"],
+  ["福","fú","hok","ふく","fuku","복","bok","單字"],
+  ["方","fāng","hong","ほう","hō","방","bang","單字"],
+  ["中","zhōng","tiong","ちゅう","chū","중","jung","單字"],
+  ["東","dōng","tong","とう","tō","동","dong","單字"],
+  ["牛","niú","giû","ぎゅう","gyū","우","u","單字"],
+  ["語","yǔ","gí／gú","ご","go","어","eo","單字"],
+  ["美","měi","bí","び","bi","미","mi","單字"],
+  ["熱","rè","jia̍t","ねつ","netsu","열","yeol","單字"],
+  ["茶","chá","tê","ちゃ","cha","차","cha","單字"],
+  ["竹","zhú","tik","ちく","chiku","죽","juk","單字"],
+  ["分","fēn","hun","ふん","fun","분","bun","單字"],
+  ["飯","fàn","huān","はん","han","반","ban","單字"],
+];
+const WORDS = RAW.map(([h, py, tw, ja, jr, ko, kr, c, s]) => ({ h, py, tw, ja, jr, ko, kr, c, s }));
+const BY = Object.fromEntries(WORDS.map(w => [w.h, w]));
+const esc = App.esc;
+
+// 規則：[標題, 說明, 例字]
+const ENDING = [
+  ["-k：台語 -k ＝ 韓語 ㄱ ＝ 日語 く・き", "台語短促收在喉嚨的 -k，韓語保留成 ㄱ 收尾，日語則多加一個母音變成 ku 或 ki。", ["學","國","六","百","歷史","家族","約束"]],
+  ["-t：台語 -t ＝ 韓語 ㄹ ＝ 日語 つ・ち", "韓語把 -t 變成 ㄹ（l），日語加母音變成 tsu 或 chi。", ["一","七","八","日","月","熱","出發","結婚","發音"]],
+  ["-p：台語 -p ＝ 韓語 ㅂ ＝ 日語 長音・っ", "日語古代寫成「ふ」，後來變成長音（十 じゅう）；後面接子音時則變成促音っ（雜誌 ざっし）。", ["十","學習","雜誌"]],
+  ["-m：台語 -m ＝ 韓語 ㅁ ＝ 日語 ん", "華語把 -m 全部併到 -n 了，但台語和韓語都還閉著嘴唇收尾。", ["三","心","南","金","安心","感謝","音樂"]],
+  ["-ng：台語 -ng ＝ 韓語 ㅇ ＝ 日語 う・い 長音", "日語沒有 ng 收尾，所以變成拉長的 ō、ū、ei。", ["東","中","運動","銀行","經濟","政治"]],
+];
+const INITIAL = [
+  ["華語 f- → 台語 h- → 日語 h- → 韓語 b/p-", "古漢語這些字原本是 p 開頭。韓語保留了 b/p，日語變成 h，台語變成 h，華語最後變成 f。所以「方」韓語唸 방 bang！", ["福","方","分","飯","發音"]],
+  ["華語 w-／m- → 台語 b- → 韓語 m-", "台語的 b 對應韓語的 m，日語 m 或 b 都有。「文」台語 bûn、韓語 문 mun、日語 ぶん bun。", ["文","萬","美","問題","新聞"]],
+  ["台語 h- → 日語 k/g- → 韓語 h-", "日語借漢字時還沒有 h 音，就用 k 代替。所以「韓國」日語唸 かんこく kankoku，韓語唸 한국 hanguk。", ["漢","海","學","韓國","學生"]],
+  ["台語 g-／ng- → 日語 g- → 韓語 不發音", "台語和日語都保留了 g，韓語則把它弄掉了（寫成 ㅇ）。", ["牛","語","五","外國","銀行","月"]],
+  ["台語 j- → 日語 n-／j- → 韓語 不發音", "華語變成 r- 的字，日語讀 n 或 j，韓語開頭沒有子音。", ["日","人","熱","二","日本"]],
+  ["華語 zh- → 台語 t- → 日語 ch- → 韓語 j-", "台語把最古老的 t 音留下來了！「中」台語 tiong，日韓語都變成類似「ㄐ」的音。", ["中","中國","茶","竹"]],
+  ["台語 l- → 日語 r- → 韓語 開頭變 ㄴ 或不發音", "韓語有「頭音法則」，ㄹ 放在詞的開頭時會變成 ㄴ 或消失：六 육、歷史 역사、料理 요리。", ["六","歷史","料理"]],
+];
+const ruleCard = ([t, d, ex]) => `<div class="card"><h3 style="margin-top:0">${t}</h3><p class="small">${d}</p>
+  <div class="tbl-wrap"><table class="tbl mini"><tr><th>漢字</th><th>台語</th><th>日語</th><th>韓語</th><th class="zh-col">華語</th></tr>${ex.map(k => BY[k]).filter(Boolean).map(w =>
+    `<tr><td class="fl"><b>${w.h}</b></td><td>${esc(w.tw)}</td><td><span data-say="${w.ja}" data-lang="ja">${w.ja}</span> <span class="muted small">${w.jr}</span></td><td><span data-say="${w.ko}" data-lang="ko">${w.ko}</span> <span class="muted small">${w.kr}</span></td><td class="muted small">${w.py}</td></tr>`).join("")}</table></div></div>`;
+document.getElementById("endingRules").innerHTML = ENDING.map(ruleCard).join("");
+document.getElementById("initialRules").innerHTML = INITIAL.map(ruleCard).join("");
+
+// 單字對照
+const CATS = ["全部", "⭐ 三語超像", ...new Set(WORDS.map(w => w.c))];
+let cat = "全部", q = "", showZh = false;
+document.getElementById("cats").innerHTML = CATS.map(c => `<button class="btn${c === "全部" ? " on" : ""}" data-c="${c}">${c}</button>`).join("");
+function render() {
+  const s = q.trim().toLowerCase();
+  const list = WORDS.filter(w => (cat === "全部" || (cat === "⭐ 三語超像" ? w.s : w.c === cat)) &&
+    (!s || [w.h, w.py, w.tw, w.ja, w.jr, w.ko, w.kr].some(x => x.toLowerCase().includes(s))));
+  document.getElementById("count").textContent = `共 ${list.length} 個 · ⭐ ＝ 台日韓三種念法都非常接近 · 點日語、韓語聽發音`;
+  document.getElementById("grid").innerHTML = list.map(w => `
+    <div class="ccard">
+      <div class="hz">${w.h}${w.s ? '<span class="star">⭐</span>' : ""}${showZh ? `<span class="py">華 ${w.py}</span>` : ""}</div>
+      <div class="lrow"><span class="lb l-tw">台</span><span>${esc(w.tw)}</span></div>
+      <div class="lrow"><span class="lb l-ja">日</span><span data-say="${w.ja}" data-lang="ja">${w.ja}</span><span class="rr">${w.jr}</span></div>
+      <div class="lrow"><span class="lb l-ko">韓</span><span data-say="${w.ko}" data-lang="ko">${w.ko}</span><span class="rr">${w.kr}</span></div>
+    </div>`).join("");
+}
+document.getElementById("q").oninput = e => { q = e.target.value; render(); };
+document.getElementById("showZh").onchange = e => { showZh = e.target.checked; render(); };
+document.querySelectorAll("#cats [data-c]").forEach(b => b.onclick = () => {
+  cat = b.dataset.c;
+  document.querySelectorAll("#cats [data-c]").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+render();
+
+// 猜猜看
+let gl = "ko", right = 0, total = 0;
+const box = document.getElementById("gameBox");
+function next() {
+  const w = WORDS[Math.random() * WORDS.length | 0];
+  const key = gl === "ko" ? "ko" : "ja", rk = gl === "ko" ? "kr" : "jr";
+  let same = WORDS.filter(x => x !== w && x.h.length === w.h.length && x[key] !== w[key]);
+  if (same.length < 3) same = WORDS.filter(x => x !== w && x[key] !== w[key]);
+  const opts = App.shuffle([w, ...App.shuffle(same).slice(0, 3)]);
+  box.innerHTML = `<div class="score">答對 ${right} / ${total}</div>
+    <div class="q">${w.h}</div>
+    <div class="cq-hint">台語：<b>${esc(w.tw)}</b></div>
+    <div class="muted small">${gl === "ko" ? "韓語" : "日語"}怎麼唸？</div>
+    <div class="opts">${opts.map(o => `<button data-v="${o[key]}">${o[key]}<br><span class="small" style="opacity:.7">${o[rk]}</span></button>`).join("")}</div>`;
+  box.querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+    if (box.dataset.lock) return;
+    box.dataset.lock = 1; total++;
+    const ok = b.dataset.v === w[key];
+    if (ok) { right++; b.classList.add("right"); }
+    else {
+      b.classList.add("wrong");
+      box.querySelector(`.opts button[data-v="${w[key]}"]`).classList.add("right");
+    }
+    App.speak(w[key], gl);
+    setTimeout(() => { delete box.dataset.lock; next(); }, ok ? 900 : 1800);
+  });
+}
+document.querySelectorAll("#gameBtns [data-g]").forEach(b => b.onclick = () => {
+  gl = b.dataset.g; right = total = 0;
+  document.querySelectorAll("#gameBtns [data-g]").forEach(x => x.classList.toggle("on", x === b));
+  next();
+});
+next();
+</script>
+</body>
+</html>

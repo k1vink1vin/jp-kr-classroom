@@ -9,6 +9,7 @@
 | ① 字母 | [五十音](japanese/kana.html)：平假名、片假名、濁音、拗音、促音長音，附漢字字源 | [四十音](korean/hangul.html)：母音、子音、拼音表、拼字練習器、收尾音、發音規則 |
 | ② 單字 | [日常用詞](japanese/vocab.html)：打招呼、數字、飲食、交通、購物…＋台語裡的日語 | [日常用詞](korean/vocab.html)：分類單字＋漢字詞標示＋漢字詞 × 台語對照 |
 | ③ 文法 | [文法大整理](japanese/grammar.html)：助詞、形容詞、動詞三類與變化、常用句型（約 N5～N4） | [文法大整理](korean/grammar.html)：助詞、해요體變化、時態、否定、常用句型（約 TOPIK I） |
+| ④ 比較 | [日韓台發音比較](compare.html)：台語、日語、韓語漢字音的收尾音與子音對應規則、70+ 單字對照、用台語猜日韓語小遊戲 | ← 同左 |
 
 ## 特色
 
@@ -26,6 +27,7 @@
 
 ```
 index.html            首頁
+compare.html          日韓台發音比較
 japanese/             日語：kana / vocab / grammar
 korean/               韓語：hangul / vocab / grammar
 assets/style.css      共用樣式

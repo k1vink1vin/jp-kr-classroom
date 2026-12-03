@@ -8,6 +8,7 @@
   const NAV = [
     ["日語", "ja", [["ja-kana", "japanese/kana.html", "五十音"], ["ja-vocab", "japanese/vocab.html", "日常用詞"], ["ja-grammar", "japanese/grammar.html", "文法"]]],
     ["韓語", "ko", [["ko-hangul", "korean/hangul.html", "四十音"], ["ko-vocab", "korean/vocab.html", "日常用詞"], ["ko-grammar", "korean/grammar.html", "文法"]]],
+    ["比較", "tw", [["compare", "compare.html", "日韓台發音"]]],
   ];
   const header = document.createElement("header");
   header.className = "site-header";
