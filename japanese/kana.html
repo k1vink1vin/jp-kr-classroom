@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日語五十音｜日韓語小教室</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="ja" data-base=".." data-page="ja-kana" data-lang="ja">
+<main class="wrap">
+  <h1>日語五十音 あいうえお</h1>
+  <p class="lead">日文的「字母」叫做<b>假名</b>，分成<b>平假名</b>（日常書寫）和<b>片假名</b>（外來語、強調用）。兩套發音完全一樣，只是寫法不同。點任何一個字就能聽發音。</p>
+  <div class="toc">
+    <a href="#intro">先搞懂架構</a><a href="#seion">清音</a><a href="#dakuon">濁音・半濁音</a><a href="#yoon">拗音</a><a href="#special">促音・長音</a><a href="#quiz">小測驗</a>
+  </div>
+
+  <h2 id="intro">先搞懂架構</h2>
+  <div class="card">
+    <p>五十音表是一張 <b>5 個母音 × 10 個子音</b> 的表格。直的叫「段」（母音相同），橫的叫「行」（子音相同）。例如「か行」就是 か き く け こ（ka ki ku ke ko）。</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>母音</th><th>あ a</th><th>い i</th><th>う u</th><th>え e</th><th>お o</th></tr>
+      <tr><td>注音近似</td><td>ㄚ</td><td>ㄧ</td><td>ㄨ（嘴唇不要嘟）</td><td>ㄝ</td><td>ㄛ</td></tr>
+    </table></div>
+  </div>
+  <div class="tw">平假名幾乎都是從<b>漢字草書</b>變來的，片假名則是取漢字的<b>一部分</b>。認得漢字的我們超有優勢！把滑鼠移到格子上、或打開下方「顯示字源」，就能看到每個字是從哪個漢字來的，例如 あ←安、か←加、カ←加的左半邊。</div>
+  <div class="tip">建議學習順序：先背熟<b>平假名清音</b>（46 個）→ 濁音・半濁音 → 拗音 → 再學片假名。一天一行，大約兩週就能認完。</div>
+
+  <h2 id="seion">清音（基本 46 音）</h2>
+  <div class="controls" id="modeBtns">
+    <button class="btn on" data-mode="hira">平假名</button>
+    <button class="btn" data-mode="kata">片假名</button>
+    <button class="btn" data-mode="both">對照</button>
+    <label class="small muted"><input type="checkbox" id="showOrigin"> 顯示字源（漢字）</label>
+    <label class="small muted"><input type="checkbox" id="showRom" checked> 顯示拼音</label>
+  </div>
+  <div class="grid-scroll"><div id="seionTable"></div></div>
+  <div class="tip">特別注意的發音：し 唸 <b>shi</b>（不是 si）、ち 唸 <b>chi</b>、つ 唸 <b>tsu</b>（像「刺」但更短）、ふ 唸 <b>fu</b>（上下唇輕輕吹氣，不咬唇）、ら行是介於 ㄌ 和 ㄖ 之間的彈舌音。助詞「は」唸 wa、「へ」唸 e、「を」唸 o。</div>
+
+  <h2 id="dakuon">濁音・半濁音</h2>
+  <p>在假名右上角加兩點「゛」變<b>濁音</b>（聲帶振動），加圈圈「゜」變<b>半濁音</b>（只有は行）。</p>
+  <div class="grid-scroll"><div id="dakuTable"></div></div>
+  <div class="tw">台灣人最容易搞混 <b>か(ka) / が(ga)</b>、<b>た(ta) / だ(da)</b>。華語沒有真正的濁音，但<b>台語有</b>！が 的 g 就像台語「牛 gû」、ば 的 b 就像台語「肉 bah」、ざ 的 z 像台語「熱 juah」的開頭。用台語的感覺來發音就對了。</div>
+  <div class="tip">じ 和 ぢ 都唸 ji，ず 和 づ 都唸 zu。日常幾乎都用 じ、ず，ぢ、づ 只出現在少數字（例：はなぢ 鼻血、つづく 繼續）。</div>
+
+  <h2 id="yoon">拗音</h2>
+  <p>い段的字（き、し、ち…）後面接<b>小寫的</b> ゃ ゅ ょ，兩個字合成<b>一拍</b>。例如 き + ゃ = きゃ（kya）。注意要寫小一點，寫成大字「きや」就變成 ki-ya 兩拍了。</p>
+  <div class="grid-scroll"><div id="yoonTable"></div></div>
+
+  <h2 id="special">促音・長音・撥音</h2>
+  <div class="card">
+    <h3>促音「っ」— 停一拍</h3>
+    <p>小寫的 っ 不發音，但要<b>停頓一拍</b>，像台語入聲字收尾的感覺。</p>
+    <div class="ex"><div class="t">きって</div><div class="r">kitte</div><div class="m">郵票（比較：きて kite＝來）</div></div>
+    <div class="ex"><div class="t">ざっし</div><div class="r">zasshi</div><div class="m">雜誌</div></div>
+    <h3>長音 — 拉長一拍</h3>
+    <p>平假名用母音延長（おかあさん），片假名用「ー」（コーヒー）。長短音意思會不同，一定要拉！</p>
+    <div class="ex"><div class="t">おばさん</div><div class="r">obasan</div><div class="m">阿姨、伯母</div></div>
+    <div class="ex"><div class="t">おばあさん</div><div class="r">obāsan</div><div class="m">奶奶、老婆婆</div></div>
+    <div class="ex"><div class="t">ビール</div><div class="r">bīru</div><div class="m">啤酒（比較：ビル biru＝大樓）</div></div>
+    <h3>撥音「ん」— 鼻音，也算一拍</h3>
+    <div class="ex"><div class="t">にほん</div><div class="r">nihon</div><div class="m">日本</div></div>
+    <div class="ex"><div class="t">しんぶん</div><div class="r">shinbun</div><div class="m">報紙（新聞）</div></div>
+  </div>
+  <div class="tip">日文是「拍」的語言，每一拍長度差不多。きって 是 き・っ・て 三拍，ビール 是 ビ・ー・ル 三拍。打拍子唸會很有幫助！</div>
+
+  <h2 id="quiz">假名小測驗</h2>
+  <div class="controls" id="quizBtns">
+    <button class="btn on" data-q="hira">平假名清音</button>
+    <button class="btn" data-q="kata">片假名清音</button>
+    <button class="btn" data-q="daku">濁音・半濁音</button>
+    <button class="btn" data-q="yoon">拗音</button>
+    <button class="btn" data-q="all">全部混合</button>
+  </div>
+  <div class="card" id="quizBox"></div>
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+// [平假名, 羅馬拼音, 平假名字源, 片假名字源]
+const SEION = [
+  ["あ行", [["あ","a","安","阿"],["い","i","以","伊"],["う","u","宇","宇"],["え","e","衣","江"],["お","o","於","於"]]],
+  ["か行", [["か","ka","加","加"],["き","ki","幾","幾"],["く","ku","久","久"],["け","ke","計","介"],["こ","ko","己","己"]]],
+  ["さ行", [["さ","sa","左","散"],["し","shi","之","之"],["す","su","寸","須"],["せ","se","世","世"],["そ","so","曽","曽"]]],
+  ["た行", [["た","ta","太","多"],["ち","chi","知","千"],["つ","tsu","川","川"],["て","te","天","天"],["と","to","止","止"]]],
+  ["な行", [["な","na","奈","奈"],["に","ni","仁","二"],["ぬ","nu","奴","奴"],["ね","ne","祢","祢"],["の","no","乃","乃"]]],
+  ["は行", [["は","ha","波","八"],["ひ","hi","比","比"],["ふ","fu","不","不"],["へ","he","部","部"],["ほ","ho","保","保"]]],
+  ["ま行", [["ま","ma","末","末"],["み","mi","美","三"],["む","mu","武","牟"],["め","me","女","女"],["も","mo","毛","毛"]]],
+  ["や行", [["や","ya","也","也"],null,["ゆ","yu","由","由"],null,["よ","yo","与","与"]]],
+  ["ら行", [["ら","ra","良","良"],["り","ri","利","利"],["る","ru","留","流"],["れ","re","礼","礼"],["ろ","ro","呂","呂"]]],
+  ["わ行", [["わ","wa","和","和"],null,null,null,["を","o","遠","乎"]]],
+  ["ん",   [["ん","n","无","尓"],null,null,null,null]],
+];
+const DAKU = [
+  ["が行", [["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"]]],
+  ["ざ行", [["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"]]],
+  ["だ行", [["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"]]],
+  ["ば行", [["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"]]],
+  ["ぱ行", [["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]]],
+];
+const YOON_BASE = [["き","k"],["し","sh"],["ち","ch"],["に","n"],["ひ","h"],["み","m"],["り","r"],["ぎ","g"],["じ","j"],["び","b"],["ぴ","p"]];
+const YOON = YOON_BASE.map(([h, c]) => [h + "行", [["ゃ","a"],["ゅ","u"],["ょ","o"]].map(([s, v]) =>
+  [h + s, (c === "sh" || c === "ch" || c === "j") ? c + v : c + "y" + v])]);
+
+// 平假名 → 片假名：Unicode 差 0x60
+const toKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+
+let mode = "hira";
+const opt = { origin: false, rom: true };
+
+function cell(item, cls) {
+  if (!item) return `<td><div class="cell empty"></div></td>`;
+  const [h, r, oh, ok] = item;
+  const k = toKata(h);
+  const big = mode === "kata" ? k : h;
+  let sub = "";
+  if (mode === "both") sub = `<div class="sub" style="font-size:1rem">${k}</div>`;
+  if (opt.origin && oh) sub += `<div class="sub">${mode === "kata" ? ok : mode === "both" ? oh + "・" + ok : oh}</div>`;
+  const title = oh ? `${h}←${oh}　${k}←${ok}` : `${h}　${k}`;
+  return `<td><div class="cell ${cls || ""}" data-say="${h}" title="${title}"><div class="big">${big}</div>${sub}${opt.rom ? `<div class="rom">${r}</div>` : ""}</div></td>`;
+}
+function table(rows, heads, cls) {
+  return `<table class="chars"><tr><th></th>${heads.map(h => `<th>${h}</th>`).join("")}</tr>` +
+    rows.map(([label, items]) => `<tr><th>${label}</th>${items.map(i => cell(i, cls)).join("")}</tr>`).join("") + `</table>`;
+}
+function renderAll() {
+  document.getElementById("seionTable").innerHTML = table(SEION, ["a 段","i 段","u 段","e 段","o 段"]);
+  document.getElementById("dakuTable").innerHTML = table(DAKU, ["a","i","u","e","o"]);
+  document.getElementById("yoonTable").innerHTML = table(YOON, ["ゃ ya","ゅ yu","ょ yo"], "wide");
+}
+document.querySelectorAll("#modeBtns [data-mode]").forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll("#modeBtns [data-mode]").forEach(x => x.classList.toggle("on", x === b));
+  renderAll();
+});
+document.getElementById("showOrigin").onchange = e => { opt.origin = e.target.checked; renderAll(); };
+document.getElementById("showRom").onchange = e => { opt.rom = e.target.checked; renderAll(); };
+renderAll();
+
+// 測驗
+const flat = rows => rows.flatMap(([, items]) => items.filter(Boolean));
+const POOLS = {
+  hira: () => flat(SEION).map(([h, r]) => ({ q: h, a: r, say: h })),
+  kata: () => flat(SEION).map(([h, r]) => ({ q: toKata(h), a: r, say: h })),
+  daku: () => flat(DAKU).filter(([h]) => h !== "ぢ" && h !== "づ").map(([h, r]) => ({ q: Math.random() < .5 ? h : toKata(h), a: r, say: h })),
+  yoon: () => flat(YOON).map(([h, r]) => ({ q: Math.random() < .5 ? h : toKata(h), a: r, say: h })),
+};
+POOLS.all = () => [...POOLS.hira(), ...POOLS.kata(), ...POOLS.daku(), ...POOLS.yoon()];
+let pool = "hira";
+const qz = App.quiz(document.getElementById("quizBox"), () => POOLS[pool](), "ja");
+document.querySelectorAll("#quizBtns [data-q]").forEach(b => b.onclick = () => {
+  pool = b.dataset.q;
+  document.querySelectorAll("#quizBtns [data-q]").forEach(x => x.classList.toggle("on", x === b));
+  qz.reset();
+});
+</script>
+</body>
+</html>

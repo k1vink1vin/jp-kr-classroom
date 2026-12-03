@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓語四十音｜日韓語小教室</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="ko" data-base=".." data-page="ko-hangul" data-lang="ko">
+<main class="wrap">
+  <h1>韓語四十音 한글</h1>
+  <p class="lead">韓文字母叫做<b>한글（韓字）</b>，由 <b>19 個子音 + 21 個母音</b> 組成，所以台灣習慣叫「四十音」。它其實是一套<b>拼音系統</b>，就像注音符號拼在一個方塊裡，學會規則就能把任何韓文唸出來。</p>
+  <div class="toc">
+    <a href="#how">拼字原理</a><a href="#vowel">母音</a><a href="#consonant">子音</a><a href="#chart">拼音表</a><a href="#builder">拼字練習器</a><a href="#batchim">收尾音</a><a href="#rules">發音規則</a><a href="#quiz">小測驗</a>
+  </div>
+
+  <h2 id="how">拼字原理：像注音一樣拼</h2>
+  <div class="card">
+    <p>每個韓文字都是一個方塊，由<b>初聲（子音）＋ 中聲（母音）＋ 終聲（收尾子音，可有可無）</b>組成：</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>組合方式</th><th>例子</th><th>拆解</th></tr>
+      <tr><td>子音＋直的母音（左右）</td><td class="fl"><span data-say="가" style="cursor:pointer">가</span> ga</td><td>ㄱ + ㅏ</td></tr>
+      <tr><td>子音＋橫的母音（上下）</td><td class="fl"><span data-say="고" style="cursor:pointer">고</span> go</td><td>ㄱ + ㅗ</td></tr>
+      <tr><td>子音＋母音＋收尾音</td><td class="fl"><span data-say="강" style="cursor:pointer">강</span> gang</td><td>ㄱ + ㅏ + ㅇ</td></tr>
+      <tr><td>沒有子音時補 ㅇ（不發音）</td><td class="fl"><span data-say="아" style="cursor:pointer">아</span> a</td><td>ㅇ + ㅏ</td></tr>
+    </table></div>
+  </div>
+  <div class="tw">韓文字母是<b>照發音器官的形狀</b>設計的：ㄱ 是舌根抵住喉嚨的樣子、ㄴ 是舌尖碰上排牙齦、ㅁ 是嘴巴閉起來、ㅅ 是牙齒、ㅇ 是喉嚨。母音則來自「天（・）、地（ㅡ）、人（ㅣ）」。比背注音還有邏輯！</div>
+
+  <h2 id="vowel">母音（21 個）</h2>
+  <h3>基本母音 10 個</h3>
+  <p class="muted small">點格子聽發音。注音只是近似值，最準的還是用耳朵聽。</p>
+  <div class="grid-scroll"><div id="vowelBasic"></div></div>
+  <div class="tip"><b>口訣：</b>多一劃就加「y」音。ㅏ a → ㅑ ya、ㅓ eo → ㅕ yeo、ㅗ o → ㅛ yo、ㅜ u → ㅠ yu。</div>
+  <div class="tip"><b>ㅓ 和 ㅗ 最容易混：</b>ㅓ（eo）嘴巴張大、不嘟嘴，接近「ㄛ」但嘴型較開；ㅗ（o）嘴唇嘟圓、往前推。ㅡ（eu）嘴角往兩邊拉，像不圓唇的「ㄨ」，有點像「ㄜ」。</div>
+  <h3>複合母音 11 個</h3>
+  <div class="grid-scroll"><div id="vowelComp"></div></div>
+  <div class="tip">現代首爾話裡，<b>ㅐ 和 ㅔ</b>、<b>ㅙ・ㅚ・ㅞ</b> 的發音幾乎一樣，聽不出差別很正常，只要拼字記清楚就好。</div>
+
+  <h2 id="consonant">子音（19 個）</h2>
+  <p>韓語子音分成三種：<b>平音</b>（普通）、<b>激音</b>（用力送氣）、<b>緊音</b>（喉嚨繃緊、不送氣）。格子下方小字是字母名稱。</p>
+  <div class="grid-scroll"><div id="consTable"></div></div>
+  <div class="tw">分辨三種音的小撇步：拿一張衛生紙放嘴巴前面。<b>激音</b> ㅋ ㅌ ㅍ ㅊ 像注音 ㄎ ㄊ ㄆ ㄘ，紙會被吹動；<b>平音</b> ㄱ ㄷ ㅂ ㅈ 像 ㄍ ㄉ ㄅ ㄗ，氣比較少；<b>緊音</b> ㄲ ㄸ ㅃ ㅉ 是喉嚨用力、完全不送氣，像生氣時說「ㄍㄚˋ！」的感覺。</div>
+
+  <h2 id="chart">基本拼音表</h2>
+  <div class="controls">
+    <button class="btn on" id="chartBasic">基本（14 子音 × 10 母音）</button>
+    <button class="btn" id="chartAll">完整（19 子音 × 21 母音）</button>
+  </div>
+  <div class="grid-scroll card" style="padding:10px"><div id="chartTable"></div></div>
+
+  <h2 id="builder">拼字練習器</h2>
+  <div class="card">
+    <p class="muted small" style="text-align:center;margin-top:0">自己選子音、母音、收尾音，看看會拼出什麼字</p>
+    <div class="builder">
+      <select id="bI" aria-label="初聲"></select> +
+      <select id="bV" aria-label="中聲"></select> +
+      <select id="bF" aria-label="終聲"></select> =
+      <div class="out" id="bOut" title="點我聽發音" style="cursor:pointer">가</div>
+    </div>
+    <p style="text-align:center" class="muted" id="bRom"></p>
+  </div>
+
+  <h2 id="batchim">收尾音（받침）</h2>
+  <p>收尾音的寫法很多，但<b>發音只有 7 種</b>：</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>代表音</th><th>這些字母都唸成它</th><th>例字</th></tr>
+    <tr><td><b>ㄱ [k]</b></td><td>ㄱ ㅋ ㄲ</td><td class="fl"><span data-say="국" style="cursor:pointer">국</span> guk 湯　<span data-say="부엌" style="cursor:pointer">부엌</span> bueok 廚房</td></tr>
+    <tr><td><b>ㄴ [n]</b></td><td>ㄴ</td><td class="fl"><span data-say="산" style="cursor:pointer">산</span> san 山</td></tr>
+    <tr><td><b>ㄷ [t]</b></td><td>ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ</td><td class="fl"><span data-say="옷" style="cursor:pointer">옷</span> ot 衣服　<span data-say="꽃" style="cursor:pointer">꽃</span> kkot 花</td></tr>
+    <tr><td><b>ㄹ [l]</b></td><td>ㄹ</td><td class="fl"><span data-say="물" style="cursor:pointer">물</span> mul 水</td></tr>
+    <tr><td><b>ㅁ [m]</b></td><td>ㅁ</td><td class="fl"><span data-say="밤" style="cursor:pointer">밤</span> bam 夜晚</td></tr>
+    <tr><td><b>ㅂ [p]</b></td><td>ㅂ ㅍ</td><td class="fl"><span data-say="밥" style="cursor:pointer">밥</span> bap 飯　<span data-say="앞" style="cursor:pointer">앞</span> ap 前面</td></tr>
+    <tr><td><b>ㅇ [ng]</b></td><td>ㅇ</td><td class="fl"><span data-say="방" style="cursor:pointer">방</span> bang 房間</td></tr>
+  </table></div>
+  <div class="tw">收尾的 <b>-k、-t、-p</b> 就是台語的<b>入聲</b>！韓語 학（學 hak）和台語「學 ha̍k」收尾一模一樣；밥 的 -p 就像台語「十 tsa̍p」、옷 的 -t 就像台語「日 ji̍t」。嘴巴擺好位置、不要真的發出聲音就對了。華語母語者常常會漏掉，但會台語的你一點都不難。</div>
+
+  <h2 id="rules">常見發音規則</h2>
+  <div class="card">
+    <h3>1. 連音化：收尾音 + ㅇ 開頭 → 收尾音往後移</h3>
+    <div class="ex"><div class="t" data-say="음악">음악（唸作 으막）</div><div class="r">eumak</div><div class="m">音樂</div></div>
+    <div class="ex"><div class="t" data-say="한국어">한국어（唸作 한구거）</div><div class="r">hangugeo</div><div class="m">韓語</div></div>
+    <h3>2. 鼻音化：ㅂ/ㄷ/ㄱ 收尾 + ㄴ/ㅁ → 變成 ㅁ/ㄴ/ㅇ</h3>
+    <div class="ex"><div class="t" data-say="감사합니다">감사합니다（唸作 감사함니다）</div><div class="r">gamsahamnida</div><div class="m">謝謝</div></div>
+    <div class="ex"><div class="t" data-say="한국말">한국말（唸作 한궁말）</div><div class="r">hangungmal</div><div class="m">韓國話</div></div>
+    <h3>3. 激音化：遇到 ㅎ → 變成送氣音</h3>
+    <div class="ex"><div class="t" data-say="축하해요">축하해요（唸作 추카해요）</div><div class="r">chukahaeyo</div><div class="m">恭喜</div></div>
+    <h3>4. 硬音化：ㄱ/ㄷ/ㅂ 收尾後面的平音 → 變緊音</h3>
+    <div class="ex"><div class="t" data-say="학교">학교（唸作 학꾜）</div><div class="r">hakgyo</div><div class="m">學校</div></div>
+  </div>
+  <div class="tip">剛開始不用硬背規則，多聽多唸自然會習慣。規則是讓你在「拼字和發音不一樣」時知道為什麼。</div>
+
+  <h2 id="quiz">四十音小測驗</h2>
+  <div class="controls" id="quizBtns">
+    <button class="btn on" data-q="vowel">母音</button>
+    <button class="btn" data-q="cons">子音</button>
+    <button class="btn" data-q="syll">拼字（無收尾）</button>
+    <button class="btn" data-q="batchim">拼字（有收尾）</button>
+  </div>
+  <div class="card" id="quizBox"></div>
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+// Unicode 韓文組字表順序
+const INI = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ".split("");
+const INI_R = ["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+const MED = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ".split("");
+const MED_R = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+const FIN = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const FIN_R = ["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+const compose = (i, v, f = 0) => String.fromCharCode(0xAC00 + (i * 21 + v) * 28 + f);
+const rom = (i, v, f = 0) => INI_R[i] + MED_R[v] + FIN_R[f];
+
+// 母音：[字母, 拼音, 注音近似]
+const V_BASIC = [["ㅏ","a","ㄚ"],["ㅑ","ya","ㄧㄚ"],["ㅓ","eo","ㄛ(開)"],["ㅕ","yeo","ㄧㄛ"],["ㅗ","o","ㄛ(圓)"],["ㅛ","yo","ㄧㄛ(圓)"],["ㅜ","u","ㄨ"],["ㅠ","yu","ㄧㄨ"],["ㅡ","eu","ㄜ(扁)"],["ㅣ","i","ㄧ"]];
+const V_COMP = [["ㅐ","ae","ㄝ"],["ㅒ","yae","ㄧㄝ"],["ㅔ","e","ㄝ"],["ㅖ","ye","ㄧㄝ"],["ㅘ","wa","ㄨㄚ"],["ㅙ","wae","ㄨㄝ"],["ㅚ","oe","ㄨㄝ"],["ㅝ","wo","ㄨㄛ"],["ㅞ","we","ㄨㄝ"],["ㅟ","wi","ㄨㄧ"],["ㅢ","ui","ㄜㄧ"]];
+// 子音：[字母, 拼音, 名稱, 注音近似]
+const C_ROWS = [
+  ["平音", [["ㄱ","g/k","기역","ㄍ"],["ㄴ","n","니은","ㄋ"],["ㄷ","d/t","디귿","ㄉ"],["ㄹ","r/l","리을","ㄌ"],["ㅁ","m","미음","ㄇ"],["ㅂ","b/p","비읍","ㄅ"],["ㅅ","s","시옷","ㄙ"],["ㅇ","ng/無","이응","—"],["ㅈ","j","지읒","ㄗ"],["ㅎ","h","히읗","ㄏ"]]],
+  ["激音", [["ㅋ","k","키읔","ㄎ"],["ㅌ","t","티읕","ㄊ"],["ㅍ","p","피읖","ㄆ"],["ㅊ","ch","치읓","ㄘ"]]],
+  ["緊音", [["ㄲ","kk","쌍기역","ㄍ(緊)"],["ㄸ","tt","쌍디귿","ㄉ(緊)"],["ㅃ","pp","쌍비읍","ㄅ(緊)"],["ㅆ","ss","쌍시옷","ㄙ(緊)"],["ㅉ","jj","쌍지읒","ㄗ(緊)"]]],
+];
+
+const vowelSyl = j => compose(11, MED.indexOf(j)); // 用 ㅇ 補位來朗讀
+const vCell = ([j, r, z]) => `<td><div class="cell" data-say="${vowelSyl(j)}"><div class="big">${j}</div><div class="rom">${r}</div><div class="sub">${z}</div></div></td>`;
+document.getElementById("vowelBasic").innerHTML = `<table class="chars"><tr>${V_BASIC.slice(0,5).map(vCell).join("")}</tr><tr>${V_BASIC.slice(5).map(vCell).join("")}</tr></table>`;
+document.getElementById("vowelComp").innerHTML = `<table class="chars"><tr>${V_COMP.slice(0,6).map(vCell).join("")}</tr><tr>${V_COMP.slice(6).map(vCell).join("")}</tr></table>`;
+document.getElementById("consTable").innerHTML = `<table class="chars">` + C_ROWS.map(([label, items]) =>
+  `<tr><th>${label}</th>${items.map(([j, r, n, z]) => `<td><div class="cell" data-say="${n}" title="${n}"><div class="big">${j}</div><div class="rom">${r}</div><div class="sub">${n}・${z}</div></div></td>`).join("")}</tr>`).join("") + `</table>`;
+
+// 拼音表
+const BASIC_I = "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ".split("");
+const BASIC_V = "ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ".split("");
+const ALL_I = "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㄲㄸㅃㅆㅉ".split("");
+const ALL_V = [...BASIC_V, ..."ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ".split("")];
+function chart(is, vs) {
+  document.getElementById("chartTable").innerHTML = `<table class="chars"><tr><th></th>${vs.map(v => `<th style="font-size:1rem">${v}</th>`).join("")}</tr>` +
+    is.map(c => { const i = INI.indexOf(c); return `<tr><th style="font-size:1rem">${c}</th>${vs.map(v => { const m = MED.indexOf(v); const s = compose(i, m); return `<td><div class="cell" data-say="${s}"><div class="big">${s}</div><div class="rom">${rom(i, m)}</div></div></td>`; }).join("")}</tr>`; }).join("") + `</table>`;
+}
+chart(BASIC_I, BASIC_V);
+const bb = document.getElementById("chartBasic"), ba = document.getElementById("chartAll");
+bb.onclick = () => { chart(BASIC_I, BASIC_V); bb.classList.add("on"); ba.classList.remove("on"); };
+ba.onclick = () => { chart(ALL_I, ALL_V); ba.classList.add("on"); bb.classList.remove("on"); };
+
+// 拼字練習器
+const bI = document.getElementById("bI"), bV = document.getElementById("bV"), bF = document.getElementById("bF");
+bI.innerHTML = INI.map((c, i) => `<option value="${i}">${c}${INI_R[i] ? " " + INI_R[i] : "（不發音）"}</option>`).join("");
+bV.innerHTML = MED.map((c, i) => `<option value="${i}">${c} ${MED_R[i]}</option>`).join("");
+bF.innerHTML = FIN.map((c, i) => `<option value="${i}">${c ? c + " " + FIN_R[i] : "（無收尾）"}</option>`).join("");
+const bOut = document.getElementById("bOut");
+function build() {
+  const s = compose(+bI.value, +bV.value, +bF.value);
+  bOut.textContent = s; bOut.dataset.say = s;
+  document.getElementById("bRom").textContent = `拼音：${rom(+bI.value, +bV.value, +bF.value)}　（點字聽發音）`;
+}
+[bI, bV, bF].forEach(s => s.onchange = () => { build(); App.speak(bOut.textContent, "ko"); });
+build();
+
+// 測驗
+const rnd = a => a[Math.random() * a.length | 0];
+const POOLS = {
+  vowel: () => [...V_BASIC, ...V_COMP].map(([j, r]) => ({ q: j, a: r, say: vowelSyl(j) })),
+  cons: () => C_ROWS.flatMap(([, it]) => it).map(([j, r, n]) => ({ q: j, a: r, say: n })),
+  syll: () => Array.from({ length: 40 }, () => { const i = INI.indexOf(rnd(BASIC_I)), v = MED.indexOf(rnd(BASIC_V)); return { q: compose(i, v), a: rom(i, v) }; }),
+  batchim: () => Array.from({ length: 40 }, () => { const i = INI.indexOf(rnd(BASIC_I)), v = MED.indexOf(rnd(BASIC_V)), f = rnd([1,4,7,8,16,17,21]); return { q: compose(i, v, f), a: rom(i, v, f) }; }),
+};
+let pool = "vowel";
+const qz = App.quiz(document.getElementById("quizBox"), () => POOLS[pool](), "ko");
+document.querySelectorAll("#quizBtns [data-q]").forEach(b => b.onclick = () => {
+  pool = b.dataset.q;
+  document.querySelectorAll("#quizBtns [data-q]").forEach(x => x.classList.toggle("on", x === b));
+  qz.reset();
+});
+</script>
+</body>
+</html>
